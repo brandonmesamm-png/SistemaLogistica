@@ -1,13 +1,29 @@
 public class BuqueCarga extends Transporte {
 
-    private int numeroContenedores;
+    private int cantidadContenedores;
 
-    public BuqueCarga(String codigo, double capacidad, int numeroContenedores) {
-        super(codigo, capacidad);
-        this.numeroContenedores = numeroContenedores;
+    public BuqueCarga(String idTransporte,
+                      double combustible,
+                      double capacidadCarga,
+                      int cantidadContenedores) {
+
+        super(idTransporte, combustible, capacidadCarga);
+        this.cantidadContenedores = cantidadContenedores;
     }
 
-    public int getNumeroContenedores() {
-        return numeroContenedores;
+    public void atracarEnPuerto() {
+        System.out.println("El transporte " + getIdTransporte()
+                + " está listo para descarga en puerto.");
+    }
+
+    public void mostrarDatos() {
+
+        double costoViaje = cantidadContenedores * 100;
+
+        System.out.println("ID: " + getIdTransporte());
+        System.out.println("Combustible: " + getCombustible());
+        System.out.println("Capacidad de carga: " + getCapacidadCarga());
+        System.out.println("Cantidad de contenedores: " + cantidadContenedores);
+        System.out.println("Costo de viaje: USD " + costoViaje);
     }
 }
